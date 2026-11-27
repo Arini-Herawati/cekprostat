@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CekProstat – Skrining Keluhan BPH (IPSS)</title>
+<style>
+:root{--bg:#f3f7f9;--card:#fff;--ink:#14303b;--mute:#5a7480;--line:#d5e2e8;--brand:#0f6e8c;--brand-ink:#fff;--soft:#e2f1f6;--ok:#1b7f5c;--mid:#b86e00;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b21;--card:#16282f;--ink:#e6f1f5;--mute:#93aeb9;--line:#2a424b;--brand:#4fb7d6;--brand-ink:#082029;--soft:#1b3640;--ok:#4cc79a;--mid:#e8a444;--bad:#ff8b82}}
+:root[data-theme="dark"]{--bg:#0e1b21;--card:#16282f;--ink:#e6f1f5;--mute:#93aeb9;--line:#2a424b;--brand:#4fb7d6;--brand-ink:#082029;--soft:#1b3640;--ok:#4cc79a;--mid:#e8a444;--bad:#ff8b82}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.9rem;line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}
+h2{font-size:1.25rem;line-height:1.3;margin:0 0 16px}
+p{margin:0 0 12px}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;font:inherit;font-weight:600;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn:focus-visible,.opt:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;margin-top:16px}
+.row .btn{flex:1}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.opt input{accent-color:var(--brand);width:20px;height:20px;margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.scale{position:relative;height:14px;border-radius:8px;margin:28px 0 8px;background:linear-gradient(90deg,var(--ok) 0 20%,var(--mid) 20% 54.3%,var(--bad) 54.3% 100%)}
+.pin{position:absolute;top:-8px;width:4px;height:30px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.pin b{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:.95rem;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:8px}
+.lbl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute)}
+.score{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.tag{display:inline-block;font-weight:700;padding:3px 12px;border-radius:20px;color:#fff;margin-left:8px;vertical-align:middle;font-size:.95rem}
+ul{padding-left:20px;margin:8px 0 12px}li{margin-bottom:4px}
+.warn{border-left:4px solid var(--bad);background:var(--card);padding:12px 14px;border-radius:8px;margin-top:14px}
+.disc{font-size:.82rem;color:var(--mute);margin-top:18px}
+nav{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:14px}
+nav button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-weight:600;padding:9px 4px;border-radius:9px;cursor:pointer}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+nav button:focus-visible{outline:3px solid var(--brand)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+details p,details ul{margin-top:8px;margin-bottom:4px}
+.hi{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.printonly{display:none}
+@media print{nav,.row,.noprint,#start,#quiz,#edu,#hist{display:none!important}.printonly{display:block}body{background:#fff;color:#000}.card{border-color:#999}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<nav id="tabs" aria-label="Menu"><button data-t="start" class="on">Skrining</button><button data-t="edu">Edukasi</button><button data-t="hist">Riwayat</button></nav>
+
+<section id="start">
+  <h1>CekProstat</h1>
+  <p>Skrining mandiri keluhan berkemih pada pria dengan kuesioner baku <b>IPSS</b> (International Prostate Symptom Score) untuk mengenali gejala pembesaran prostat jinak (BPH).</p>
+  <div class="card">
+    <p><b>Cara pakai</b></p>
+    <ul>
+      <li>Jawab 8 pertanyaan tentang keluhan dalam <b>1 bulan terakhir</b>.</li>
+      <li>Lihat skor, tingkat keluhan, dan saran tindak lanjut.</li>
+    </ul>
+    <p class="mute">Cocok untuk pria usia 40 tahun ke atas. Hanya butuh sekitar 2 menit.</p>
+    <button class="btn" id="go">Mulai skrining</button>
+  </div>
+  <p class="disc">Aplikasi ini hanya skrining awal untuk edukasi, bukan alat diagnosis. Keputusan pengobatan tetap melalui pemeriksaan dokter.</p>
+</section>
+
+<section id="quiz" hidden>
+  <div class="mute" id="count"></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="card">
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <div class="row">
+      <button class="btn ghost" id="back">Kembali</button>
+      <button class="btn" id="next" disabled>Lanjut</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <h1 class="printonly">CekProstat: Hasil Skrining IPSS</h1>
+  <p class="mute" id="when"></p>
+  <div class="card">
+    <div class="mute">Skor IPSS Anda</div>
+    <div><span class="score" id="sc"></span><span class="mute"> / 35</span><span class="tag" id="cat"></span></div>
+    <div class="scale"><div class="pin" id="pin"><b id="pinv"></b></div></div>
+    <div class="lbl"><span>0 Ringan 7</span><span>8 Sedang 19</span><span>20 Berat 35</span></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2>Artinya</h2>
+    <p id="mean"></p>
+    <p class="mute" id="qol"></p>
+    <h2 style="margin-top:18px">Saran</h2>
+    <ul id="adv"></ul>
+  </div>
+  <div class="warn">
+    <b>Segera ke IGD atau dokter bila:</b>
+    <ul>
+      <li>Tidak bisa buang air kecil sama sekali</li>
+      <li>Urin berdarah</li>
+      <li>Demam atau nyeri pinggang disertai keluhan berkemih</li>
+      <li>Nyeri hebat di perut bagian bawah</li>
+    </ul>
+  </div>
+  <p class="mute noprint" id="saved"></p>
+  <div class="row"><button class="btn" id="print">Cetak / simpan PDF</button><button class="btn ghost" id="copy">Salin ringkasan</button></div>
+  <div class="row"><button class="btn ghost" id="redo">Ulangi skrining</button></div>
+  <p class="disc">Hasil ini bukan diagnosis. Gejala serupa juga dapat disebabkan ISK, diabetes, batu saluran kemih, atau penyakit lain. Rujukan: kuesioner IPSS (AUA/WHO).</p>
+</section>
+
+<section id="edu" hidden>
+  <h1>Mengenal BPH</h1>
+  <div class="card">
+    <details open><summary>Apa itu BPH?</summary>
+      <p>Benign Prostatic Hyperplasia (BPH) adalah pembesaran kelenjar prostat yang bersifat jinak. Prostat mengelilingi saluran kencing, sehingga saat membesar ia menekan saluran dan membuat aliran urin terganggu.</p></details>
+    <details><summary>Gejala yang sering muncul</summary>
+      <ul><li>Pancaran urin lemah atau terputus-putus</li><li>Harus mengedan untuk mulai berkemih</li><li>Sering berkemih, terutama malam hari</li><li>Kebelet mendadak dan sulit ditahan</li><li>Rasa tidak tuntas setelah berkemih</li></ul></details>
+    <details><summary>Faktor risiko</summary>
+      <ul><li>Bertambahnya usia (makin sering setelah 40–50 tahun)</li><li>Riwayat keluarga dengan BPH</li><li>Obesitas dan kurang aktivitas fisik</li><li>Diabetes dan gangguan metabolik</li></ul></details>
+    <details><summary>Tips gaya hidup</summary>
+      <ul><li>Kurangi kopi, teh, soda, dan alkohol, terutama malam hari</li><li>Kurangi minum 2 jam sebelum tidur, tetapi tetap cukup di siang hari</li><li>Berkemih secara teratur, jangan menahan terlalu lama</li><li>Jaga berat badan dan rutin bergerak</li><li>Tanyakan ke dokter sebelum memakai obat flu dekongestan</li></ul></details>
+    <details><summary>Mitos dan fakta</summary>
+      <p><b>Mitos:</b> BPH sama dengan kanker prostat.<br><b>Fakta:</b> BPH bersifat jinak dan bukan kanker. Namun keduanya bisa muncul bersamaan dengan keluhan mirip, jadi pemeriksaan dokter tetap penting.</p>
+      <p><b>Mitos:</b> BPH pasti harus dioperasi.<br><b>Fakta:</b> Banyak kasus dapat dikendalikan dengan perubahan gaya hidup atau obat. Operasi dipertimbangkan bila ada komplikasi atau terapi gagal.</p>
+      <p><b>Mitos:</b> Jamu atau suplemen bisa mengecilkan prostat.<br><b>Fakta:</b> Bukti ilmiahnya belum kuat. Konsultasikan dulu dengan dokter.</p></details>
+    <details><summary>Kapan harus ke dokter?</summary>
+      <p>Bila skor IPSS sedang atau berat, keluhan mengganggu tidur dan aktivitas, ada urin berdarah, nyeri, demam, atau tidak bisa berkemih sama sekali.</p></details>
+  </div>
+  <div class="row"><button class="btn" id="eduGo">Mulai skrining</button></div>
+  <p class="disc">Informasi edukasi umum, bukan pengganti konsultasi dokter.</p>
+</section>
+
+<section id="hist" hidden>
+  <h1>Riwayat skor</h1>
+  <div class="card">
+    <p class="mute" id="hempty">Belum ada riwayat. Selesaikan satu skrining, hasilnya akan tersimpan di sini.</p>
+    <div id="hchart"></div>
+    <div id="hl"></div>
+    <div class="row"><button class="btn ghost" id="hclear">Hapus riwayat</button></div>
+  </div>
+  <p class="disc">Riwayat tersimpan hanya di perangkat dan browser ini. Skor yang menurun dari waktu ke waktu menandakan keluhan membaik.</p>
+</section>
+
+</main>
+<script>
+const F=["Tidak sama sekali","Kurang dari 1 dari 5 kali","Kurang dari separuh","Sekitar separuh","Lebih dari separuh","Hampir selalu"];
+const N=["Tidak pernah","1 kali","2 kali","3 kali","4 kali","5 kali atau lebih"];
+const Q=[
+{t:"Dalam sebulan terakhir, seberapa sering Anda merasa kandung kemih tidak kosong sepenuhnya setelah selesai berkemih?",o:F},
+{t:"Seberapa sering Anda harus berkemih lagi kurang dari 2 jam setelah berkemih sebelumnya?",o:F},
+{t:"Seberapa sering Anda mendapati aliran urin berhenti-mulai berulang saat berkemih?",o:F},
+{t:"Seberapa sering Anda sulit menahan keinginan berkemih (kebelet mendadak)?",o:F},
+{t:"Seberapa sering pancaran urin Anda lemah?",o:F},
+{t:"Seberapa sering Anda harus mengedan untuk mulai berkemih?",o:F},
+{t:"Berapa kali Anda biasanya bangun untuk berkemih sejak tidur malam sampai bangun pagi?",o:N},
+{t:"Bila keluhan berkemih seperti sekarang berlangsung seumur hidup, bagaimana perasaan Anda?",o:["Senang sekali","Senang","Sebagian besar puas","Campuran: puas dan tidak puas","Sebagian besar tidak puas","Tidak bahagia","Buruk sekali"],qol:true}
+];
+const $=id=>document.getElementById(id);
+let a=[],i=0;
+function show(id){["start","quiz","result","edu","hist"].forEach(s=>$(s).hidden=s!==id);
+  const on=["start","quiz","result"].includes(id)?"start":id;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===on));
+  if(id==="hist")renderHist();window.scrollTo(0,0)}
+const KEY="cekprostat:v1";let last=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function store(l){try{localStorage.setItem(KEY,JSON.stringify(l.slice(-30)))}catch(e){}}
+function fmt(t){return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}
+function chart(l){
+  const W=320,H=170,p=28,n=l.length,x=k=>n==1?W/2:p+k*(W-2*p)/(n-1),y=v=>H-p-v/35*(H-2*p);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik tren skor IPSS" style="width:100%;height:auto">';
+  [[0,7,"ok"],[7,19,"mid"],[19,35,"bad"]].forEach(b=>{s+='<rect x="0" y="'+y(b[1])+'" width="'+W+'" height="'+(y(b[0])-y(b[1]))+'" style="fill:var(--'+b[2]+');opacity:.15"/>'});
+  s+='<polyline fill="none" style="stroke:var(--brand);stroke-width:2.5" points="'+l.map((e,k)=>x(k)+','+y(e.s)).join(' ')+'"/>';
+  l.forEach((e,k)=>{s+='<circle cx="'+x(k)+'" cy="'+y(e.s)+'" r="4.5" style="fill:var(--brand)"/><text x="'+x(k)+'" y="'+(y(e.s)-9)+'" text-anchor="middle" font-size="11" style="fill:var(--ink)">'+e.s+'</text>'});
+  s+='<text x="'+x(0)+'" y="'+(H-6)+'" font-size="10" text-anchor="'+(n==1?'middle':'start')+'" style="fill:var(--mute)">'+fmt(l[0].t)+'</text>';
+  if(n>1)s+='<text x="'+x(n-1)+'" y="'+(H-6)+'" font-size="10" text-anchor="end" style="fill:var(--mute)">'+fmt(l[n-1].t)+'</text>';
+  return s+'</svg>'}
+function renderHist(){
+  const l=load(),has=l.length>0;
+  $("hempty").hidden=has;$("hclear").parentElement.hidden=!has;
+  $("hchart").innerHTML=has?chart(l):"";
+  $("hl").innerHTML=l.slice().reverse().map(e=>'<div class="hi"><span>'+fmt(e.t)+'</span><span>Skor <b>'+e.s+'</b> ('+e.c+'), QoL '+e.q+'</span></div>').join("");
+  if(l.length>1){const d=l[l.length-1].s-l[l.length-2].s;$("hl").insertAdjacentHTML("afterbegin",'<p class="mute">'+(d<0?"Skor turun "+(-d)+" poin dari skrining sebelumnya (membaik).":d>0?"Skor naik "+d+" poin dari skrining sebelumnya.":"Skor sama dengan skrining sebelumnya.")+'</p>')}}
+function render(){
+  const q=Q[i];
+  $("count").textContent="Pertanyaan "+(i+1)+" dari "+Q.length;
+  $("fill").style.width=((i)/Q.length*100)+"%";
+  $("q").textContent=q.t;
+  $("opts").innerHTML="";
+  q.o.forEach((t,v)=>{
+    const l=document.createElement("label");l.className="opt";
+    const r=document.createElement("input");r.type="radio";r.name="o";r.value=v;
+    if(a[i]===v)r.checked=true;
+    r.onchange=()=>{a[i]=v;$("next").disabled=false};
+    l.append(r,document.createTextNode(t));$("opts").append(l);
+  });
+  $("next").disabled=a[i]===undefined;
+  $("next").textContent=i===Q.length-1?"Lihat hasil":"Lanjut";
+  $("back").style.visibility=i===0?"hidden":"visible";
+}
+function finish(){
+  const s=a.slice(0,7).reduce((x,y)=>x+y,0),qol=a[7];
+  let c,col,m,adv;
+  if(s<=7){c="Ringan";col="var(--ok)";
+    m="Keluhan berkemih Anda tergolong ringan. Belum tentu perlu pengobatan.";
+    adv=["Kurangi kopi, teh, dan minuman bersoda, terutama sore dan malam hari","Atur minum: cukup di siang hari, kurangi 2 jam sebelum tidur","Jangan menahan berkemih terlalu lama","Ulangi skrining 6–12 bulan lagi atau bila keluhan bertambah"];}
+  else if(s<=19){c="Sedang";col="var(--mid)";
+    m="Keluhan berkemih tergolong sedang dan kemungkinan sudah mengganggu aktivitas.";
+    adv=["Disarankan periksa ke dokter atau dokter spesialis urologi","Pemeriksaan yang lazim: colok dubur, urinalisis, PSA, USG","Terapi bisa berupa obat atau perubahan gaya hidup sesuai penilaian dokter","Hindari obat flu yang mengandung dekongestan tanpa konsultasi"];}
+  else{c="Berat";col="var(--bad)";
+    m="Keluhan berkemih tergolong berat dan perlu evaluasi medis.";
+    adv=["Segera periksa ke dokter spesialis urologi","Pemeriksaan lanjutan diperlukan untuk menyingkirkan penyebab lain dan komplikasi","Jangan menunda bila disertai nyeri, demam, atau urin berdarah"];}
+  $("sc").textContent=s;
+  const t=$("cat");t.textContent=c;t.style.background=col;
+  $("pin").style.left=(s/35*100)+"%";$("pinv").textContent=s;
+  $("mean").textContent=m;
+  $("qol").textContent="Kualitas hidup: "+Q[7].o[qol]+" (skor "+qol+" dari 6)."+(qol>=4?" Anda merasa cukup terganggu, ini alasan kuat untuk berkonsultasi.":"");
+  $("adv").innerHTML="";adv.forEach(x=>{const li=document.createElement("li");li.textContent=x;$("adv").append(li)});
+  last={t:Date.now(),s,q:qol,c};
+  const l=load();l.push(last);store(l);
+  $("when").textContent="Tanggal skrining: "+fmt(last.t);
+  $("saved").textContent="Hasil tersimpan di tab Riwayat.";
+  show("result");
+}
+$("go").onclick=()=>{a=[];i=0;render();show("quiz")};
+$("next").onclick=()=>{if(i<Q.length-1){i++;render()}else finish()};
+$("back").onclick=()=>{if(i>0){i--;render()}};
+$("redo").onclick=()=>show("start");
+$("eduGo").onclick=()=>$("go").click();
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+$("hclear").onclick=()=>{if(confirm("Hapus semua riwayat skor?")){try{localStorage.removeItem(KEY)}catch(e){}renderHist()}};
+$("print").onclick=()=>{try{window.print()}catch(e){}};
+$("copy").onclick=async()=>{
+  const t="CekProstat, "+fmt(last.t)+": skor IPSS "+last.s+"/35 ("+last.c+"), kualitas hidup "+last.q+"/6. Hasil skrining awal, bukan diagnosis.";
+  try{await navigator.clipboard.writeText(t);$("copy").textContent="Tersalin"}catch(e){$("copy").textContent="Gagal menyalin"}
+  setTimeout(()=>$("copy").textContent="Salin ringkasan",1800)};
+</script>
+</body>
+</html>
